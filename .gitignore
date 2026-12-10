@@ -1,0 +1,36 @@
+# Build & Compiled outputs
+target/
+bin/
+obj/
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE & Editors
+.vs/
+.idea/
+*.iml
+.settings/
+.classpath
+.project
+.factorypath
+.vscode/
+
+# Maven
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Logs & Cache
+*.log
+.cache/
+
+# Environment & Sensitive files
+.env
+.env.*
+!.env.example
+
+# Uploads & OS junk
+uploads/
+.DS_Store
+Thumbs.db
