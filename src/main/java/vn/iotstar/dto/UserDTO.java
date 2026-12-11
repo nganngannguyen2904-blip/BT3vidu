@@ -2,7 +2,6 @@ package vn.iotstar.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 import java.time.LocalDateTime;
@@ -11,16 +10,14 @@ import java.time.LocalDateTime;
 public class UserDTO {
     private Long id;
 
-    @Email
-    @NotBlank
+    @Email(message = "Email không hợp lệ")
+    @NotBlank(message = "Email không được để trống")
     private String email;
 
-    @NotBlank
+    @NotBlank(message = "Họ tên không được để trống")
     private String fullName;
 
-    @NotNull
     private Long roleId;
-
     private String roleName;
     private boolean enabled;
     private long productCount;

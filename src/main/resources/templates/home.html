@@ -8,31 +8,52 @@
 
 <main class="container">
     <section class="hero-banner">
-        <span class="hero-badge">Ví dụ 1 · Spring Security 7 + Thymeleaf (Không dùng Dialect)</span>
+        <span class="hero-badge">Ví dụ 1 · Spring Security 7 + MapStruct + Thymeleaf Fragment (Không dùng Dialect)</span>
         <h1>Trang chủ IOTSTAR SHOP</h1>
         <p sec:authorize="isAuthenticated()">
-            Xin chào, <strong sec:authentication="name">user</strong>! Thông tin tài khoản đang được hiển thị trên thanh Header.
+            Xin chào, <strong sec:authentication="name">user</strong>! Bạn có thể quản lý sản phẩm, danh mục và hồ sơ cá nhân.
         </p>
         <p sec:authorize="!isAuthenticated()">
-            Chào mừng bạn đến với IOTSTAR SHOP. Vui lòng đăng nhập bằng Email để truy cập trang quản trị.
+            Chào mừng bạn đến với IOTSTAR SHOP. Vui lòng đăng nhập bằng Email để sử dụng đầy đủ chức năng.
         </p>
     </section>
 
     <section class="cards">
         <div class="card">
-            <b>Nền tảng</b>
-            <strong>Spring Boot 4.1.1</strong>
-            <p>Kết nối SQL Server &amp; Spring Data JPA</p>
+            <b>Tổng người dùng</b>
+            <strong th:text="${userCount}">0</strong>
+            <p>Tài khoản đã đăng ký</p>
         </div>
         <div class="card">
-            <b>Bảo mật</b>
-            <strong>Spring Security 7</strong>
-            <p>Đăng nhập qua Email &amp; mã hóa BCrypt</p>
+            <b>Tổng danh mục</b>
+            <strong th:text="${categoryCount}">0</strong>
+            <p>Nhóm sản phẩm đang quản lý</p>
         </div>
         <div class="card">
-            <b>Layout Engine</b>
-            <strong>Thymeleaf Fragment</strong>
-            <p>Dùng th:replace chuẩn (không cần Layout Dialect)</p>
+            <b>Tổng sản phẩm</b>
+            <strong th:text="${productCount}">0</strong>
+            <p>Sản phẩm hiện có trên hệ thống</p>
+        </div>
+    </section>
+
+    <section class="panel" style="margin-top:24px;" th:if="${!#lists.isEmpty(recentProducts)}">
+        <div class="page-header" style="margin-bottom:8px;">
+            <h2 style="margin:0;">Sản phẩm mới nhất</h2>
+            <a class="btn primary" th:href="@{/products}">Quản lý Sản phẩm →</a>
+        </div>
+        <div class="product-grid">
+            <div class="product-card" th:each="p : ${recentProducts}">
+                <img th:src="${p.imageUrl != null ? p.imageUrl : '/images/prod-phone.png'}" alt="Product">
+                <div class="product-card-body">
+                    <span class="badge badge-role" style="align-self:flex-start;"
+                          th:text="${p.categoryName != null ? p.categoryName : 'Khác'}">Danh mục</span>
+                    <strong th:text="${p.name}">Tên sản phẩm</strong>
+                    <div class="product-price"
+                         th:text="${#numbers.formatDecimal(p.price, 0, 'COMMA', 0, 'POINT')} + ' đ'">0 đ</div>
+                    <a class="btn-chip" style="align-self:flex-start; margin-top:auto;"
+                       th:href="@{/products/{id}(id=${p.id})}">Xem chi tiết</a>
+                </div>
+            </div>
         </div>
     </section>
 

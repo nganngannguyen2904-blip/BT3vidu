@@ -10,8 +10,8 @@
     </div>
 
     <div class="alert error" th:if="${param.error}">Email hoặc mật khẩu không đúng.</div>
-    <div class="alert success" th:if="${param.verified}">Xác thực thành công. Hãy đăng nhập.</div>
-    <div class="alert success" th:if="${param.reset}">Đổi mật khẩu thành công.</div>
+    <div class="alert success" th:if="${param.verified}">Đăng ký thành công! Hãy đăng nhập bằng email vừa tạo.</div>
+    <div class="alert success" th:if="${param.reset}">Đổi mật khẩu thành công! Hãy đăng nhập lại.</div>
     <div class="alert success" th:if="${param.logout}">Bạn đã đăng xuất.</div>
 
     <form th:action="@{/login}" method="post">
@@ -26,8 +26,9 @@
     </form>
 
     <div class="demo-box">
-        <div><strong>Tài khoản Admin mặc định (Ví dụ 1):</strong></div>
-        <div>Email: <code>trungnh@hcmute.edu.vn</code> · Mật khẩu: <code>123456</code></div>
+        <div><strong>Tài khoản mẫu (Ví dụ 1):</strong></div>
+        <div>Admin: <code>trungnh@hcmute.edu.vn</code> · Mật khẩu: <code>123456</code></div>
+        <div>User: <code>user@hcmute.edu.vn</code> · Mật khẩu: <code>123456</code></div>
     </div>
 
     <div class="auth-links">

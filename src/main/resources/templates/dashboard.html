@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Dashboard Quản trị')}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="container">
+    <div class="page-header">
+        <h1>Dashboard Quản trị (ADMIN)</h1>
+        <div class="actions">
+            <a class="btn primary" th:href="@{/users}">Quản lý Users</a>
+            <a class="btn secondary" th:href="@{/products}">Quản lý Sản phẩm</a>
+        </div>
+    </div>
+
+    <section class="cards" style="margin-top:0;">
+        <div class="card">
+            <b>Tổng Users</b>
+            <strong th:text="${userCount}">0</strong>
+        </div>
+        <div class="card">
+            <b>Tổng Danh mục</b>
+            <strong th:text="${categoryCount}">0</strong>
+        </div>
+        <div class="card">
+            <b>Tổng Sản phẩm</b>
+            <strong th:text="${productCount}">0</strong>
+        </div>
+    </section>
+
+    <section class="grid-2">
+        <div class="panel">
+            <h2 style="margin-top:0;">Tài khoản mới nhất</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Họ tên</th>
+                        <th>Role</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="u : ${recentUsers}">
+                        <td th:text="${u.email}"></td>
+                        <td th:text="${u.fullName}"></td>
+                        <td><span class="badge badge-role" th:text="${u.roleName}"></span></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2 style="margin-top:0;">Sản phẩm mới nhất</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Tên</th>
+                        <th>Danh mục</th>
+                        <th>Giá</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="p : ${recentProducts}">
+                        <td><a th:href="@{/products/{id}(id=${p.id})}" th:text="${p.name}"></a></td>
+                        <td th:text="${p.categoryName}"></td>
+                        <td th:text="${#numbers.formatDecimal(p.price, 0, 'COMMA', 0, 'POINT')} + ' đ'"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

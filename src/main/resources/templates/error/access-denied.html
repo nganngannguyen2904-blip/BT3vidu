@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Không có quyền truy cập')}"></head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+
+<main class="container">
+    <div class="panel form-card" style="text-align:center;">
+        <div class="auth-logo" style="background:linear-gradient(135deg,#ef4444,#dc2626);">403</div>
+        <h2>Bạn không có quyền truy cập trang này</h2>
+        <p style="color:var(--muted);">Chức năng này chỉ dành cho tài khoản có quyền Quản trị viên (ROLE_ADMIN).</p>
+        <a class="btn primary" th:href="@{/}">Về trang chủ</a>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>
