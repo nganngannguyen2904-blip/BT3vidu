@@ -1,10 +1,54 @@
 <!DOCTYPE html>
 <html lang="vi"
-      xmlns:th="http://www.thymeleaf.org">
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{layouts/layout :: head('Trang chủ')}"></head>
 <body>
 <header th:replace="~{fragments/header :: header}"></header>
+
 <main class="container">
-    <h1>Home</h1>
+    <section class="hero-banner">
+        <span class="hero-badge">Ví dụ 1 · Spring Security 7 + Thymeleaf (Không dùng Dialect)</span>
+        <h1>Trang chủ IOTSTAR SHOP</h1>
+        <p sec:authorize="isAuthenticated()">
+            Xin chào, <strong sec:authentication="name">user</strong>! Thông tin tài khoản đang được hiển thị trên thanh Header.
+        </p>
+        <p sec:authorize="!isAuthenticated()">
+            Chào mừng bạn đến với IOTSTAR SHOP. Vui lòng đăng nhập bằng Email để truy cập trang quản trị.
+        </p>
+    </section>
+
+    <section class="cards">
+        <div class="card">
+            <b>Nền tảng</b>
+            <strong>Spring Boot 4.1.1</strong>
+            <p>Kết nối SQL Server &amp; Spring Data JPA</p>
+        </div>
+        <div class="card">
+            <b>Bảo mật</b>
+            <strong>Spring Security 7</strong>
+            <p>Đăng nhập qua Email &amp; mã hóa BCrypt</p>
+        </div>
+        <div class="card">
+            <b>Layout Engine</b>
+            <strong>Thymeleaf Fragment</strong>
+            <p>Dùng th:replace chuẩn (không cần Layout Dialect)</p>
+        </div>
+    </section>
+
+    <section class="panel info-panel" sec:authorize="isAuthenticated()">
+        <h2>Thông tin phiên đăng nhập hiện tại</h2>
+        <div class="info-row">
+            <span><strong>Email đăng nhập</strong></span>
+            <span sec:authentication="name">user@example.com</span>
+        </div>
+        <div class="info-row">
+            <span><strong>Quyền (Authorities)</strong></span>
+            <span sec:authentication="principal.authorities">[ROLE_ADMIN]</span>
+        </div>
+    </section>
 </main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>
 </html>
