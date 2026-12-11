@@ -29,6 +29,7 @@
     </scm>
     <properties>
         <java.version>21</java.version>
+        <m2e.apt.mode>disabled</m2e.apt.mode>
     </properties>
     <dependencies>
         <dependency>
