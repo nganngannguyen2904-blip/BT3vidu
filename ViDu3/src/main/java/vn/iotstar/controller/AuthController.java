@@ -10,12 +10,14 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import vn.iotstar.dto.*;
 import vn.iotstar.service.AuthService;
 import vn.iotstar.service.OtpService;
+import vn.iotstar.service.impl.EmailServiceImpl;
 
 @Controller
 @RequiredArgsConstructor
 public class AuthController {
     private final AuthService authService;
     private final OtpService otpService;
+    private final EmailServiceImpl emailService;
 
     @GetMapping("/login")
     public String login() {
@@ -48,16 +50,24 @@ public class AuthController {
         VerifyOtpDTO dto = new VerifyOtpDTO();
         dto.setEmail(email);
         model.addAttribute("verifyOtpDTO", dto);
+        if (email != null) {
+            model.addAttribute("demoOtp", emailService.getDevOtp(email));
+        }
         return "auth/verify-otp";
     }
 
     @PostMapping("/verify-otp")
     public String verify(@Valid @ModelAttribute VerifyOtpDTO dto,
                          BindingResult result,
+                         Model model,
                          RedirectAttributes redirect) {
-        if (result.hasErrors()) return "auth/verify-otp";
+        if (result.hasErrors()) {
+            model.addAttribute("demoOtp", emailService.getDevOtp(dto.getEmail()));
+            return "auth/verify-otp";
+        }
         if (!authService.verifyRegister(dto.getEmail(), dto.getOtp())) {
             result.reject("otp.error", "OTP không hợp lệ, hết hạn hoặc đã quá số lần thử.");
+            model.addAttribute("demoOtp", emailService.getDevOtp(dto.getEmail()));
             return "auth/verify-otp";
         }
         redirect.addFlashAttribute("success", "Xác nhận thành công. Hãy đăng nhập.");
@@ -97,7 +107,10 @@ public class AuthController {
     public String reset(Model model) {
         ResetPasswordDTO dto = new ResetPasswordDTO();
         Object email = model.asMap().get("email");
-        if (email != null) dto.setEmail(email.toString());
+        if (email != null) {
+            dto.setEmail(email.toString());
+            model.addAttribute("demoOtp", emailService.getDevOtp(email.toString()));
+        }
         model.addAttribute("resetPasswordDTO", dto);
         return "auth/reset-password";
     }
@@ -106,19 +119,29 @@ public class AuthController {
     public String reset(@Valid @ModelAttribute ResetPasswordDTO dto,
                         BindingResult result,
                         @RequestParam String otp,
+                        Model model,
                         RedirectAttributes redirect) {
         if (!dto.getPassword().equals(dto.getConfirmPassword())) {
             result.reject("password.error", "Mật khẩu xác nhận không đúng.");
         }
-        if (result.hasErrors()) return "auth/reset-password";
+        if (result.hasErrors()) {
+            model.addAttribute("demoOtp", emailService.getDevOtp(dto.getEmail()));
+            return "auth/reset-password";
+        }
 
         if (!authService.verifyResetOtp(dto.getEmail(), otp)) {
             result.reject("otp.error", "OTP không hợp lệ hoặc đã hết hạn.");
+            model.addAttribute("demoOtp", emailService.getDevOtp(dto.getEmail()));
             return "auth/reset-password";
         }
 
         authService.resetPassword(dto.getEmail(), dto.getPassword());
         redirect.addFlashAttribute("success", "Đổi mật khẩu thành công.");
         return "redirect:/login";
+    }
+
+    @GetMapping("/access-denied")
+    public String accessDenied() {
+        return "error";
     }
 }

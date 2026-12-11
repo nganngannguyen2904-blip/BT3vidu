@@ -10,12 +10,12 @@
 <main layout:fragment="content">
     <section class="hero-banner">
         <div>
-            <span class="hero-badge">Ví dụ 2 · Custom Login (Username / Email)</span>
+            <span class="hero-badge">Ví dụ 2 · UTEShop Management System</span>
             <h1>Trang chủ UTEShop</h1>
             <p>
                 Xin chào,
                 <strong th:text="${#authentication.principal.fullName}">User</strong>!
-                Bạn đã đăng nhập thành công bằng tài khoản hệ thống.
+                Hệ thống quản lý sản phẩm, danh mục và phân quyền người dùng.
             </p>
         </div>
         <img class="hero-avatar"
@@ -24,6 +24,46 @@
                  ? #authentication.principal.images
                  : '/images/avatar-default.png'}"
              alt="Avatar người dùng">
+    </section>
+
+    <section class="grid-4">
+        <div class="card stat-card">
+            <div class="stat-label">Tổng người dùng</div>
+            <div class="stat-number" th:text="${userCount}">0</div>
+        </div>
+        <div class="card stat-card purple">
+            <div class="stat-label">Danh mục</div>
+            <div class="stat-number" th:text="${categoryCount}">0</div>
+        </div>
+        <div class="card stat-card teal">
+            <div class="stat-label">Tổng sản phẩm</div>
+            <div class="stat-number" th:text="${productCount}">0</div>
+        </div>
+        <div class="card stat-card amber">
+            <div class="stat-label">Sản phẩm của bạn</div>
+            <div class="stat-number" th:text="${myProductCount}">0</div>
+        </div>
+    </section>
+
+    <section class="card" style="margin-top:24px;">
+        <div class="page-header" style="margin-bottom:8px;">
+            <h2 style="margin:0;">Sản phẩm mới nhất</h2>
+            <a class="btn btn-primary" th:href="@{/products}">Xem tất cả sản phẩm →</a>
+        </div>
+        <div class="product-grid">
+            <div class="product-card" th:each="p : ${recentProducts}">
+                <img th:src="${p.imageUrl != null ? p.imageUrl : '/images/prod-phone.png'}" alt="Product">
+                <div class="product-card-body">
+                    <span class="badge badge-role" style="align-self:flex-start;"
+                          th:text="${p.categoryName != null ? p.categoryName : 'Khác'}">Danh mục</span>
+                    <strong th:text="${p.name}">Tên sản phẩm</strong>
+                    <div class="product-price"
+                         th:text="${#numbers.formatDecimal(p.price, 0, 'COMMA', 0, 'POINT')} + ' đ'">0 đ</div>
+                    <a class="btn-chip" style="align-self:flex-start; margin-top:auto;"
+                       th:href="@{/products/{id}(id=${p.id})}">Xem chi tiết</a>
+                </div>
+            </div>
+        </div>
     </section>
 
     <section class="grid-2">
@@ -47,27 +87,31 @@
                     <span class="info-value" th:text="${#authentication.principal.role}">ROLE_USER</span>
                 </div>
             </div>
+            <div style="margin-top:16px;">
+                <a class="btn btn-primary" th:href="@{/profile}">Cập nhật hồ sơ &amp; Avatar</a>
+            </div>
         </div>
 
         <div class="card">
-            <h2>Kiến trúc &amp; Công nghệ áp dụng</h2>
+            <h2>Thao tác nhanh</h2>
             <div class="info-list">
-                <div class="info-item">
-                    <span class="info-label">Framework</span>
-                    <span class="info-value">Spring Boot 4.1.1 + Spring Security 7</span>
-                </div>
-                <div class="info-item">
-                    <span class="info-label">Xác thực tùy chỉnh</span>
-                    <span class="info-value">CustomUserDetails &amp; CustomUserDetailsService</span>
-                </div>
-                <div class="info-item">
-                    <span class="info-label">Ánh xạ dữ liệu</span>
-                    <span class="info-value">MapStruct 1.6.3 (User → UserDTO)</span>
-                </div>
-                <div class="info-item">
-                    <span class="info-label">Giao diện &amp; Layout</span>
-                    <span class="info-value">Thymeleaf + Ultraq Layout Dialect</span>
-                </div>
+                <a class="info-item" th:href="@{/products/create}">
+                    <span class="info-label">+ Thêm sản phẩm mới</span>
+                    <span class="info-value">→</span>
+                </a>
+                <a class="info-item" th:href="@{/categories/create}">
+                    <span class="info-label">+ Thêm danh mục sản phẩm</span>
+                    <span class="info-value">→</span>
+                </a>
+                <a class="info-item" th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
+                   th:href="@{/admin/users}">
+                    <span class="info-label">Quản trị tài khoản Users (Admin)</span>
+                    <span class="info-value">→</span>
+                </a>
+                <a class="info-item" th:href="@{/profile}">
+                    <span class="info-label">Đổi mật khẩu &amp; ảnh đại diện</span>
+                    <span class="info-value">→</span>
+                </a>
             </div>
         </div>
     </section>

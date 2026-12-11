@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title th:text="${mode == 'create' ? 'Thêm Danh mục' : 'Sửa Danh mục'}">Danh mục</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <div class="card form-card">
+        <h2 th:text="${mode == 'create' ? 'Thêm Danh mục mới' : 'Cập nhật Danh mục'}"></h2>
+        <form th:object="${categoryDTO}" method="post"
+              th:action="${mode == 'create'} ? @{/categories/create} : @{/categories/edit/{id}(id=${categoryDTO.id})}">
+            <div class="alert alert-error" th:if="${#fields.hasGlobalErrors()}">
+                <p style="margin:0;" th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p>
+            </div>
+
+            <div class="form-group">
+                <label>Tên danh mục</label>
+                <input class="form-control" th:field="*{name}">
+                <small class="error-text" th:errors="*{name}"></small>
+            </div>
+
+            <div class="form-group">
+                <label>Mô tả</label>
+                <textarea class="form-control" th:field="*{description}" rows="4"></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Lưu</button>
+                <a class="btn btn-secondary" th:href="@{/categories}">Hủy</a>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký - UTEShop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="auth-page">
+<div class="auth-card">
+    <div class="auth-header">
+        <div class="auth-logo">US</div>
+        <h1>Đăng ký tài khoản</h1>
+        <p>Tạo tài khoản mới để sử dụng UTEShop</p>
+    </div>
+
+    <form th:action="@{/register}" th:object="${registerDTO}" method="post" enctype="multipart/form-data">
+        <div class="alert alert-error" th:if="${#fields.hasGlobalErrors()}">
+            <p style="margin:0;" th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p>
+        </div>
+
+        <div class="form-group">
+            <label>Username</label>
+            <input class="form-control" th:field="*{username}" placeholder="Ví dụ: nguyenvana">
+            <small class="error-text" th:errors="*{username}"></small>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input class="form-control" type="email" th:field="*{email}" placeholder="example@gmail.com">
+            <small class="error-text" th:errors="*{email}"></small>
+        </div>
+
+        <div class="form-group">
+            <label>Họ và tên</label>
+            <input class="form-control" th:field="*{fullName}" placeholder="Nguyễn Văn A">
+            <small class="error-text" th:errors="*{fullName}"></small>
+        </div>
+
+        <div class="form-group">
+            <label>Ảnh đại diện (tùy chọn)</label>
+            <input class="form-control" type="file" name="avatar" accept="image/*">
+        </div>
+
+        <div class="form-group">
+            <label>Mật khẩu</label>
+            <input class="form-control" type="password" th:field="*{password}" placeholder="Tối thiểu 6 ký tự">
+            <small class="error-text" th:errors="*{password}"></small>
+        </div>
+
+        <div class="form-group">
+            <label>Xác nhận mật khẩu</label>
+            <input class="form-control" type="password" th:field="*{confirmPassword}" placeholder="Nhập lại mật khẩu">
+            <small class="error-text" th:errors="*{confirmPassword}"></small>
+        </div>
+
+        <button class="btn btn-primary btn-full" type="submit">Đăng ký</button>
+    </form>
+
+    <div class="auth-links">
+        <a th:href="@{/login}">Đã có tài khoản? Đăng nhập</a>
+    </div>
+</div>
+</body>
+</html>

@@ -30,6 +30,12 @@ public class ProductController {
         return "products/list";
     }
 
+    @GetMapping("/{id}")
+    public String detail(@PathVariable Long id, Model model) {
+        model.addAttribute("product", productService.findById(id));
+        return "products/detail";
+    }
+
     @GetMapping("/create")
     public String create(Model model) {
         model.addAttribute("productDTO", new ProductDTO());

@@ -11,6 +11,8 @@
         <a th:href="@{/products}">Products</a>
         <a th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
            th:href="@{/users}">Users</a>
+        <a th:if="${#authorization.expression('isAuthenticated()')}"
+           th:href="@{/profile}">Hồ sơ</a>
     </nav>
     <div class="account" th:if="${#authorization.expression('isAuthenticated()')}">
         <span th:text="${#authentication.name}">user</span>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+<head>
+    <title th:text="${product.name}">Chi tiết sản phẩm</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <div class="page-header">
+        <h1>Chi tiết sản phẩm</h1>
+        <a class="btn btn-secondary" th:href="@{/products}">← Quay lại danh sách</a>
+    </div>
+
+    <div class="card">
+        <div class="grid-2" style="margin-top:0; align-items:start;">
+            <div>
+                <img style="width:100%; max-height:340px; object-fit:cover; border-radius:14px; border:1px solid var(--border);"
+                     th:src="${product.imageUrl != null ? product.imageUrl : '/images/prod-phone.png'}"
+                     alt="Ảnh sản phẩm">
+            </div>
+            <div>
+                <span class="badge badge-role"
+                      th:text="${product.categoryName != null ? product.categoryName : 'Chưa phân loại'}">Danh mục</span>
+                <h2 style="font-size:24px; margin:12px 0 8px;" th:text="${product.name}">Tên sản phẩm</h2>
+                <div class="product-price" style="font-size:24px; margin-bottom:16px;"
+                     th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + ' đ'">0 đ</div>
+
+                <div class="info-list">
+                    <div class="info-item">
+                        <span class="info-label">Số lượng tồn</span>
+                        <span class="info-value" th:text="${product.stock} + ' sản phẩm'">0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Người đăng</span>
+                        <span class="info-value"
+                              th:text="${product.userFullName != null ? product.userFullName : product.username}">user</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Ngày tạo</span>
+                        <span class="info-value"
+                              th:text="${product.createdAt != null ? #temporals.format(product.createdAt, 'dd/MM/yyyy HH:mm') : '-'}">-</span>
+                    </div>
+                </div>
+
+                <p style="margin-top:16px; color:#475569;" th:text="${product.description}">Mô tả</p>
+
+                <div class="form-actions">
+                    <a class="btn btn-primary" th:href="@{/products/edit/{id}(id=${product.id})}">Chỉnh sửa</a>
+                    <a class="btn btn-secondary" th:href="@{/products}">Danh sách sản phẩm</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

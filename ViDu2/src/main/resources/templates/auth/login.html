@@ -12,7 +12,7 @@
     <div class="auth-header">
         <div class="auth-logo">US</div>
         <h1>Đăng nhập hệ thống</h1>
-        <p>UTEShop · Custom Login bằng Username hoặc Email</p>
+        <p>UTEShop · Đăng nhập bằng Username hoặc Email</p>
     </div>
 
     <div class="alert alert-error" th:if="${param.error}">
@@ -21,6 +21,7 @@
     <div class="alert alert-success" th:if="${param.logout}">
         Bạn đã đăng xuất thành công.
     </div>
+    <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
 
     <form th:action="@{/login}" method="post">
         <div class="form-group">
@@ -49,10 +50,14 @@
         </button>
     </form>
 
+    <div class="auth-links">
+        <a th:href="@{/register}">Chưa có tài khoản? Đăng ký ngay</a>
+    </div>
+
     <div class="demo-box">
-        <div><strong>Tài khoản mẫu (Ví dụ 2):</strong></div>
-        <div>Username: <code>user01</code> · Email: <code>user01@gmail.com</code></div>
-        <div>Mật khẩu: <code>123456</code></div>
+        <div><strong>Tài khoản mẫu:</strong></div>
+        <div>User: <code>user01</code> / <code>user01@gmail.com</code> (mật khẩu: <code>123456</code>)</div>
+        <div>Admin: <code>admin</code> / <code>admin@uteshop.vn</code> (mật khẩu: <code>123456</code>)</div>
     </div>
 </div>
 </body>

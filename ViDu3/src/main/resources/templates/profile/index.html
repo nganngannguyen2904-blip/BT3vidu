@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head('Hồ sơ cá nhân')}"></head>
+<body>
+<div th:replace="~{layouts/layout :: page(~{::main})}">
+    <main>
+        <div class="page-header">
+            <h1>Hồ sơ cá nhân</h1>
+            <span class="badge badge-role" th:text="'Tổng sản phẩm của bạn: ' + ${user.productCount}">0</span>
+        </div>
+
+        <div th:if="${success}" class="alert success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert error" th:text="${error}"></div>
+
+        <div class="form-card">
+            <form th:action="@{/profile/update}" method="post">
+                <label>Username</label>
+                <input th:value="${user.username}" disabled>
+
+                <label>Vai trò</label>
+                <input th:value="${user.roleName}" disabled>
+
+                <label>Họ tên</label>
+                <input name="fullName" th:value="${user.fullName}" required>
+
+                <label>Email</label>
+                <input type="email" name="email" th:value="${user.email}" required>
+
+                <div class="form-actions">
+                    <button class="button" type="submit">Cập nhật hồ sơ</button>
+                    <a class="button secondary" th:href="@{/}">Về Dashboard</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>

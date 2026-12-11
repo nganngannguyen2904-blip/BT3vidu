@@ -9,30 +9,38 @@
                 <span class="brand-mark">US</span>
                 <span>UTEShop</span>
             </a>
-            <nav class="nav-links">
+            <nav class="nav-links" th:if="${#authorization.expression('isAuthenticated()')}">
                 <a class="nav-link" th:href="@{/}">Trang chủ</a>
+                <a class="nav-link" th:href="@{/products}">Sản phẩm</a>
+                <a class="nav-link" th:href="@{/categories}">Danh mục</a>
+                <a class="nav-link"
+                   th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
+                   th:href="@{/admin/users}">Quản lý Users</a>
+                <a class="nav-link" th:href="@{/profile}">Hồ sơ</a>
             </nav>
         </div>
 
         <div class="user-box" th:if="${#authorization.expression('isAuthenticated()')}">
-            <img class="user-avatar"
-                 th:src="${#authentication.principal.images != null
-                     and !#strings.isEmpty(#authentication.principal.images)
-                     ? #authentication.principal.images
-                     : '/images/avatar-default.png'}"
-                 alt="Avatar">
+            <a th:href="@{/profile}" style="display:flex; align-items:center; gap:10px; color:inherit;">
+                <img class="user-avatar"
+                     th:src="${#authentication.principal.images != null
+                         and !#strings.isEmpty(#authentication.principal.images)
+                         ? #authentication.principal.images
+                         : '/images/avatar-default.png'}"
+                     alt="Avatar">
 
-            <div class="user-meta">
-                <div class="user-name-row">
-                    <span th:text="${#authentication.principal.fullName}">Nguyễn Văn A</span>
-                    <span class="user-username"
-                          th:text="'(' + ${#authentication.principal.username} + ')'">(nguyenvana)</span>
+                <div class="user-meta">
+                    <div class="user-name-row">
+                        <span th:text="${#authentication.principal.fullName}">Nguyễn Văn A</span>
+                        <span class="user-username"
+                              th:text="'(' + ${#authentication.principal.username} + ')'">(nguyenvana)</span>
+                    </div>
+                    <div class="user-sub-row">
+                        <span th:text="${#authentication.principal.email}">email@gmail.com</span>
+                        <span class="role-pill" th:text="${#authentication.principal.role}">ROLE_USER</span>
+                    </div>
                 </div>
-                <div class="user-sub-row">
-                    <span th:text="${#authentication.principal.email}">email@gmail.com</span>
-                    <span class="role-pill" th:text="${#authentication.principal.role}">ROLE_USER</span>
-                </div>
-            </div>
+            </a>
 
             <form th:action="@{/logout}" method="post" style="display:inline">
                 <button class="btn-logout" type="submit">Đăng xuất</button>

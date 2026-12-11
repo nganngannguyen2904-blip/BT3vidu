@@ -17,6 +17,7 @@ public class HomeController {
     public String home(Model model) {
         model.addAttribute("userCount", userService.countUsers());
         model.addAttribute("productCount", productService.countProducts());
+        model.addAttribute("recentProducts", productService.findAll("", 0, 4).getContent());
         return "home";
     }
 }

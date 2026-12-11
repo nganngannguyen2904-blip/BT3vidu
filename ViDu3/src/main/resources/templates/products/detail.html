@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layouts/layout :: head(${product.name})}"></head>
+<body>
+<div th:replace="~{layouts/layout :: page(~{::main})}">
+    <main>
+        <div class="page-header">
+            <h1>Chi tiết sản phẩm</h1>
+            <a class="button secondary" th:href="@{/products}">← Quay lại danh sách</a>
+        </div>
+
+        <div class="card">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; align-items:start;">
+                <div>
+                    <img th:if="${product.imageUrl != null}"
+                         th:src="${#strings.substringBefore(product.imageUrl, '|')}"
+                         style="width:100%; max-height:340px; object-fit:cover; border-radius:14px; border:1px solid #e2e8f0;"
+                         alt="Ảnh sản phẩm">
+                    <div th:unless="${product.imageUrl != null}"
+                         style="height:240px; display:grid; place-items:center; background:#f8fafc; border-radius:14px; color:#64748b;">
+                        Chưa có ảnh sản phẩm
+                    </div>
+                </div>
+                <div>
+                    <span class="badge badge-role" th:text="'Người tạo: ' + ${product.username}">user</span>
+                    <h2 style="margin:12px 0 8px; font-size:24px;" th:text="${product.name}">Tên sản phẩm</h2>
+                    <div style="font-size:24px; font-weight:800; color:#2563eb; margin-bottom:14px;"
+                         th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 2, 'POINT')} + ' đ'">0 đ</div>
+                    <p style="color:#475569; line-height:1.6;" th:text="${product.description}">Mô tả</p>
+                    <div class="form-actions" style="margin-top:20px;">
+                        <a class="button" th:href="@{/products/edit/{id}(id=${product.id})}">Chỉnh sửa</a>
+                        <a class="button secondary" th:href="@{/products}">Danh sách Products</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

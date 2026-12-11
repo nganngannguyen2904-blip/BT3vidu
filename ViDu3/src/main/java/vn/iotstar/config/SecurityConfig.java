@@ -27,10 +27,11 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/", "/login", "/register", "/verify-otp",
                                 "/forgot-password", "/reset-password",
-                                "/resend-register-otp", "/css/**", "/js/**"
+                                "/resend-register-otp", "/access-denied",
+                                "/css/**", "/js/**", "/images/**", "/uploads/**"
                         ).permitAll()
                         .requestMatchers("/users/**").hasRole("ADMIN")
-                        .requestMatchers("/products/**").authenticated()
+                        .requestMatchers("/products/**", "/profile/**").authenticated()
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
@@ -46,6 +47,7 @@ public class SecurityConfig {
                         .invalidateHttpSession(true)
                         .deleteCookies("JSESSIONID")
                 )
+                .exceptionHandling(ex -> ex.accessDeniedPage("/access-denied"))
                 .sessionManagement(session -> session
                         .maximumSessions(1)
                         .maxSessionsPreventsLogin(false)
