@@ -3,47 +3,57 @@
       xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Đăng nhập</title>
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
+    <title>Đăng nhập - UTEShop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
-<body>
-<h2>Đăng nhập</h2>
-<div th:if="${param.error}">
-    <p style="color:red">
-        Username/email hoặc password không đúng
-    </p>
-</div>
-<div th:if="${param.logout}">
-    <p style="color:green">
-        Bạn đã đăng xuất
-    </p>
-</div>
-<form th:action="@{/login}"
-      method="post">
-    <div>
-        <label>
-            Username hoặc Email
-        </label>
-        <input
-            type="text"
-            name="username"
-            placeholder="Username hoặc email"
-            required>
+<body class="auth-page">
+<div class="auth-card">
+    <div class="auth-header">
+        <div class="auth-logo">US</div>
+        <h1>Đăng nhập hệ thống</h1>
+        <p>UTEShop · Custom Login bằng Username hoặc Email</p>
     </div>
-    <div>
-        <label>
-            Password
-        </label>
-        <input
-            type="password"
-            name="password"
-            placeholder="Password"
-            required>
+
+    <div class="alert alert-error" th:if="${param.error}">
+        Username/email hoặc password không đúng.
     </div>
-    <button type="submit">
-        Đăng nhập
-    </button>
-</form>
+    <div class="alert alert-success" th:if="${param.logout}">
+        Bạn đã đăng xuất thành công.
+    </div>
+
+    <form th:action="@{/login}" method="post">
+        <div class="form-group">
+            <label for="username">Username hoặc Email</label>
+            <input id="username"
+                   class="form-control"
+                   type="text"
+                   name="username"
+                   placeholder="Nhập username hoặc email..."
+                   required
+                   autofocus>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Mật khẩu</label>
+            <input id="password"
+                   class="form-control"
+                   type="password"
+                   name="password"
+                   placeholder="Nhập mật khẩu..."
+                   required>
+        </div>
+
+        <button class="btn btn-primary btn-full" type="submit">
+            Đăng nhập
+        </button>
+    </form>
+
+    <div class="demo-box">
+        <div><strong>Tài khoản mẫu (Ví dụ 2):</strong></div>
+        <div>Username: <code>user01</code> · Email: <code>user01@gmail.com</code></div>
+        <div>Mật khẩu: <code>123456</code></div>
+    </div>
+</div>
 </body>
 </html>

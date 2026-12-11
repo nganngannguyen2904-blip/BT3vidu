@@ -1,20 +1,38 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{layouts/layout :: head('Dashboard')}"></head>
 <body>
 <div th:replace="~{layouts/layout :: page(~{::main})}">
     <main>
-        <h1>Dashboard</h1>
+        <section class="hero-banner">
+            <span class="hero-badge">Ví dụ 3 · Spring Boot 4.1.1 + Security 7 + OTP + Cloudinary</span>
+            <h1>Bảng điều khiển hệ thống</h1>
+            <p>Quản lý người dùng, sản phẩm, xác thực OTP qua email và lưu trữ hình ảnh Cloudinary.</p>
+        </section>
+
         <div th:if="${success}" class="alert success" th:text="${success}"></div>
+
         <div class="cards">
-            <div class="card"><h3>Total Users</h3><strong th:text="${userCount}">0</strong></div>
-            <div class="card"><h3>Total Products</h3><strong th:text="${productCount}">0</strong></div>
+            <div class="card stat-card">
+                <h3>Tổng số Users</h3>
+                <strong th:text="${userCount}">0</strong>
+                <span class="auth-sub">Tài khoản đăng ký trong hệ thống</span>
+            </div>
+            <div class="card stat-card accent">
+                <h3>Tổng số Products</h3>
+                <strong th:text="${productCount}">0</strong>
+                <span class="auth-sub">Sản phẩm đang quản lý</span>
+            </div>
         </div>
+
         <div class="quick-links">
             <a class="button" th:href="@{/products}">Quản lý Products</a>
             <a class="button"
                th:if="${#authorization.expression('hasRole(''ADMIN'')')}"
                th:href="@{/users}">Quản lý Users</a>
+            <a class="button secondary"
+               th:unless="${#authorization.expression('isAuthenticated()')}"
+               th:href="@{/login}">Đăng nhập hệ thống</a>
         </div>
     </main>
 </div>

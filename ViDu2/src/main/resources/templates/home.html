@@ -8,15 +8,69 @@
 </head>
 <body>
 <main layout:fragment="content">
-    <h1>
-        Trang chủ UTEShop
-    </h1>
-    <p>
-        Xin chào
-        <strong th:text="${#authentication.principal.fullName}">
-            User
-        </strong>
-    </p>
+    <section class="hero-banner">
+        <div>
+            <span class="hero-badge">Ví dụ 2 · Custom Login (Username / Email)</span>
+            <h1>Trang chủ UTEShop</h1>
+            <p>
+                Xin chào,
+                <strong th:text="${#authentication.principal.fullName}">User</strong>!
+                Bạn đã đăng nhập thành công bằng tài khoản hệ thống.
+            </p>
+        </div>
+        <img class="hero-avatar"
+             th:src="${#authentication.principal.images != null
+                 and !#strings.isEmpty(#authentication.principal.images)
+                 ? #authentication.principal.images
+                 : '/images/avatar-default.png'}"
+             alt="Avatar người dùng">
+    </section>
+
+    <section class="grid-2">
+        <div class="card">
+            <h2>Thông tin tài khoản đang đăng nhập</h2>
+            <div class="info-list">
+                <div class="info-item">
+                    <span class="info-label">Họ và tên</span>
+                    <span class="info-value" th:text="${#authentication.principal.fullName}">Nguyễn Hữu Trung</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Username</span>
+                    <span class="info-value" th:text="${#authentication.principal.username}">user01</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Email</span>
+                    <span class="info-value" th:text="${#authentication.principal.email}">user01@gmail.com</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Vai trò</span>
+                    <span class="info-value" th:text="${#authentication.principal.role}">ROLE_USER</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Kiến trúc &amp; Công nghệ áp dụng</h2>
+            <div class="info-list">
+                <div class="info-item">
+                    <span class="info-label">Framework</span>
+                    <span class="info-value">Spring Boot 4.1.1 + Spring Security 7</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Xác thực tùy chỉnh</span>
+                    <span class="info-value">CustomUserDetails &amp; CustomUserDetailsService</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Ánh xạ dữ liệu</span>
+                    <span class="info-value">MapStruct 1.6.3 (User → UserDTO)</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Giao diện &amp; Layout</span>
+                    <span class="info-value">Thymeleaf + Ultraq Layout Dialect</span>
+                </div>
+            </div>
+        </div>
+    </section>
 </main>
 </body>
 </html>

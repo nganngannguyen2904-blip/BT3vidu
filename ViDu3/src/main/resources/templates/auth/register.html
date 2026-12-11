@@ -1,39 +1,44 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{layouts/layout :: head('Đăng ký')}"></head>
 <body>
 <div class="auth-page">
     <div class="auth-card">
-        <h1>Đăng ký</h1>
+        <div class="auth-header">
+            <div class="auth-logo">IS</div>
+            <h1>Đăng ký tài khoản</h1>
+            <p class="auth-sub">Xác thực tài khoản qua mã OTP gửi về email</p>
+        </div>
+
         <form th:action="@{/register}" th:object="${registerDTO}" method="post">
             <div th:if="${#fields.hasGlobalErrors()}" class="alert error">
                 <p th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p>
             </div>
             <label>Username</label>
-            <input th:field="*{username}">
+            <input th:field="*{username}" placeholder="Tên đăng nhập">
             <small class="error-text" th:errors="*{username}"></small>
 
             <label>Email</label>
-            <input type="email" th:field="*{email}">
+            <input type="email" th:field="*{email}" placeholder="example@gmail.com">
             <small class="error-text" th:errors="*{email}"></small>
 
             <label>Họ tên</label>
-            <input th:field="*{fullName}">
+            <input th:field="*{fullName}" placeholder="Nguyễn Văn A">
             <small class="error-text" th:errors="*{fullName}"></small>
 
-            <label>Password</label>
-            <input type="password" th:field="*{password}">
+            <label>Mật khẩu</label>
+            <input type="password" th:field="*{password}" placeholder="Tối thiểu 6 ký tự">
             <small class="error-text" th:errors="*{password}"></small>
 
-            <label>Confirm Password</label>
-            <input type="password" th:field="*{confirmPassword}">
+            <label>Xác nhận mật khẩu</label>
+            <input type="password" th:field="*{confirmPassword}" placeholder="Nhập lại mật khẩu">
             <small class="error-text" th:errors="*{confirmPassword}"></small>
 
-            <button class="button full" type="submit">Đăng ký &amp; nhận OTP</button>
+            <button class="button full mt" type="submit">Đăng ký &amp; nhận OTP</button>
         </form>
-        <p>
-            <a th:href="@{/login}">Đã có tài khoản?</a>
-        </p>
+        <div class="auth-links">
+            <a th:href="@{/login}">Đã có tài khoản? Đăng nhập</a>
+        </div>
     </div>
 </div>
 </body>

@@ -1,8 +1,11 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
 <body>
 <header th:fragment="header" class="header">
-    <a th:href="@{/}" class="brand">IOTSTAR SHOP</a>
+    <a th:href="@{/}" class="brand">
+        <span class="brand-mark">IS</span>
+        <span>IOTSTAR SHOP</span>
+    </a>
     <nav>
         <a th:href="@{/}">Dashboard</a>
         <a th:href="@{/products}">Products</a>
@@ -10,13 +13,13 @@
            th:href="@{/users}">Users</a>
     </nav>
     <div class="account" th:if="${#authorization.expression('isAuthenticated()')}">
-        <span th:text="${#authentication.name}"></span>
+        <span th:text="${#authentication.name}">user</span>
         <form th:action="@{/logout}" method="post" style="display:inline">
-            <button type="submit" class="link-button">Logout</button>
+            <button type="submit" class="link-button">Đăng xuất</button>
         </form>
     </div>
     <div th:unless="${#authorization.expression('isAuthenticated()')}">
-        <a th:href="@{/login}">Login</a>
+        <a class="button" th:href="@{/login}">Đăng nhập</a>
     </div>
 </header>
 </body>
